@@ -71,7 +71,9 @@ for (const a of doc.querySelectorAll('a[href^="/"]')) {
   }
   a.href = href.startsWith("/#") ? href.slice(1) : "#" + href;
 }
-const licenses = ["OFL.txt", "KaTeX-LICENSE.txt"].map((name) => text("/fonts/" + name)).join("\n");
+const licenses = ["/fonts/OFL.txt", "/fonts/KaTeX-LICENSE.txt", "/icons/Bootstrap-LICENSE.txt"]
+  .map(text)
+  .join("\n");
 doc.body.append(doc.createComment(licenses.replaceAll("--", "- -")));
 const script = doc.createElement("script");
 script.textContent = [

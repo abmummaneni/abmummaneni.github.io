@@ -1,13 +1,14 @@
 ---
-import Contact from "../components/Contact.astro";
-import Layout from "../layouts/Layout.astro";
 import { render } from "astro:content";
+import { Icon } from "astro-icon/components";
+import Layout from "../layouts/Layout.astro";
 import WritingList from "../components/WritingList.astro";
 import Subscribe from "../components/Subscribe.astro";
 import { getProfile, orderedProjects } from "../lib/content";
 
 const [{ bio, shortName }, entries] = await Promise.all([getProfile(), orderedProjects()]);
-const { location, affiliation, lastName } = bio.data;
+const { firstName, lastName, location, affiliation, xProfile, github, linkedin, email } = bio.data;
+const xLabel = `${firstName} on X`;
 const { Content: Bio } = await render(bio);
 const projects = await Promise.all(
   entries.map(async (entry) => ({ ...entry.data, Summary: (await render(entry)).Content })),
@@ -28,7 +29,25 @@ const projects = await Promise.all(
       </div>
       <div class="bio">
         <Bio />
-        <Contact profile={bio.data} />
+        <div class="contact">
+          <div class="social-links">
+            <a class="x-profile" href={xProfile} aria-label={xLabel} title={xLabel}>
+              <Icon name="bi:twitter-x" size={18} aria-hidden="true" />
+            </a>
+            <a href={github}>
+              <Icon name="bi:github" size={18} aria-hidden="true" /> GitHub
+            </a>
+            <a href={linkedin}>
+              <Icon name="bi:linkedin" size={18} aria-hidden="true" /> LinkedIn
+            </a>
+          </div>
+          <p class="email-line">
+            <span class="email-label">
+              <Icon name="bi:envelope" size={18} role="img" aria-label="Email" />:
+            </span>
+            <span class="email">{email}</span>
+          </p>
+        </div>
       </div>
     </div>
 
