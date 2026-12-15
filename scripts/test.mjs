@@ -48,17 +48,23 @@ test("Homepage links and assets", () => {
     ["x.com", "github.com", "linkedin.com"],
   );
   assert.equal(links[1].href, home.querySelector('nav > a[href^="https://github.com/"]').href);
-  for (const link of links) {
-    assert(link.querySelector("svg"));
-    assert(link.getAttribute("aria-label") || link.textContent.trim());
-  }
   const line = row.nextElementSibling;
   assert(line.matches("p.email-line"));
-  assert(line.querySelector('svg[aria-label="Email"]'));
+  const envelope = line.querySelector('.email-label a[href^="mailto:"]');
+  assert(envelope);
+  for (const link of [...links, envelope]) {
+    assert(link.querySelector('svg[aria-hidden="true"]'));
+    assert(link.getAttribute("aria-label")?.trim());
+    assert.equal(link.textContent.trim(), "");
+  }
   assert.equal(line.querySelector(".email-label").textContent.trim(), ":");
-  assert(line.querySelector(".email").textContent.trim());
-  assert(!line.querySelector("a"));
-  assert(!home.querySelector('a[href^="mailto:"]'));
+  const address = envelope.href.slice("mailto:".length);
+  assert.match(address, /^[^@\s]+@[^@\s]+$/);
+  assert.equal(
+    line.querySelector(".email").textContent.trim(),
+    address.replaceAll(".", " [dot] ").replace("@", " [at] "),
+  );
+  assert.equal(line.querySelectorAll("a").length, 1);
   assert(!existsSync("dist/about/index.html"));
   const cards = home.querySelectorAll(".project");
   assert(cards.length > 0);
