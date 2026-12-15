@@ -1,0 +1,67 @@
+---
+const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
+const angle = Math.PI / 3;
+const x = 100 * Math.cos(angle),
+  y = -100 * Math.sin(angle);
+---
+
+<figure class="circle-demo">
+  <svg
+    viewBox="-138 -131 276 262"
+    role="img"
+    aria-label="A point on the unit circle with horizontal cosine and vertical sine components"
+  >
+    <g stroke="#d2dbe9" stroke-width="1">
+      <path d="M-122 0H122 M0-118V118" />
+      {ticks.map((tick) => (
+        <path d="M95 0H105" transform={"rotate(" + tick + ")"} />
+      ))}
+    </g>
+    <circle r="100" fill="none" stroke="#8190a7" stroke-width="1.3" />
+    <g font-size="11" fill="#45566e" text-anchor="middle">
+      <text x="117" y="-6">
+        1
+      </text>
+      <text x="-117" y="-6">
+        −1
+      </text>
+      <text x="10" y="-112">
+        i
+      </text>
+      <text x="14" y="119">
+        −i
+      </text>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path data-sector d="M0 0L28 0A28 28 0 0 0 14 -24.249Z" fill="#2464eb" fill-opacity=".12" />
+      <line data-cos x2={x} stroke="#215dd5" stroke-width="3" />
+      <line data-sin x1={x} x2={x} y2={y} stroke="#00796c" stroke-width="3" />
+      <line data-radius x2={x} y2={y} stroke="#192b44" stroke-width="1.9" />
+    </g>
+    <circle r="3" fill="#192b44" />
+    <circle data-point cx={x} cy={y} r="5.5" fill="#2464eb" stroke="white" stroke-width="1.8" />
+  </svg>
+  <figcaption>
+    <div class="values">
+      <span>
+        θ = <span data-angle>60°</span>
+      </span>
+      <span>
+        cos θ = <span data-real>0.500</span>
+      </span>
+      <span>
+        sin θ = <span data-imag>0.866</span>
+      </span>
+    </div>
+    <div class="controls" hidden>
+      <button type="button" data-play>
+        Play
+      </button>
+      <input type="range" min="0" max="360" value="60" step="1" aria-label="Angle in degrees" />
+      <button type="button" data-reset>
+        Reset
+      </button>
+    </div>
+  </figcaption>
+</figure>
+<script src="../scripts/unit-circle.js"></script>

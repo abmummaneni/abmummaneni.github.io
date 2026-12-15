@@ -1,0 +1,12 @@
+---
+import { getProfile } from "../lib/content";
+
+const { bio } = await getProfile();
+const { substack } = bio.data;
+---
+
+{substack && (
+  <a class="subscribe" href={new URL("/subscribe", substack).href}>
+    Subscribe on Substack <span aria-hidden="true">↗</span>
+  </a>
+)}

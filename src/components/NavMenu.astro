@@ -1,0 +1,36 @@
+---
+import { dateFormat } from "../lib/content";
+
+interface Props {
+  label: string;
+  items: { title: string; href: string; date?: Date }[];
+  all: string;
+}
+const { label, items, all } = Astro.props;
+---
+
+<details class="nav-menu" name="navigation">
+  <summary>
+    {label}
+    <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+      <path
+        d="m1 1 4 4 4-4"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </summary>
+  <div class="menu-panel">
+    {items.map(({ title, href, date }) => (
+      <a href={href}>
+        <span>{title}</span>
+        {date && <time datetime={date.toISOString()}>{dateFormat.format(date)}</time>}
+      </a>
+    ))}
+    <a class="menu-all" href={all}>
+      All {label.toLowerCase()} <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</details>

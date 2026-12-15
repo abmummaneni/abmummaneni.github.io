@@ -1,0 +1,80 @@
+---
+import NavMenu from "../components/NavMenu.astro";
+import { getProfile, publishedPosts, recentProjects, recentLimit, postUrl } from "../lib/content";
+import "../styles/site.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const [{ bio, name, shortName }, posts, projects] = await Promise.all([
+  getProfile(),
+  publishedPosts(),
+  recentProjects(),
+]);
+const { title, description = bio.data.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const pageTitle = title ? title + " | " + name : name;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+      </>
+    )}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="../scripts/navigation.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="top">
+      <a class="brand" href="/" aria-label={shortName + ", home"}>
+        {shortName}
+      </a>
+      <nav aria-label="Main">
+        <NavMenu
+          label="Projects"
+          all="/#projects"
+          items={projects.map(({ data }) => ({ title: data.title, href: data.github }))}
+        />
+        <NavMenu
+          label="Writing"
+          all="/writing/"
+          items={posts.slice(0, recentLimit).map(({ id, data }) => ({
+            title: data.title,
+            href: postUrl(id),
+            date: data.date,
+          }))}
+        />
+        <a
+          href="/Abhi-Mummaneni.pdf"
+          target="_blank"
+          rel="noopener"
+          aria-label="CV (PDF, opens in a new tab)"
+        >
+          CV
+        </a>
+        <a href={bio.data.github}>GitHub</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>

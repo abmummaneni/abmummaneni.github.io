@@ -1,0 +1,15 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import WritingList from "../../components/WritingList.astro";
+import Subscribe from "../../components/Subscribe.astro";
+---
+
+<Layout title="Writing" description="All published writing on mathematics and machine learning.">
+  <div class="archive">
+    <header class="opening">
+      <h1>Writing</h1>
+      <Subscribe />
+    </header>
+    <WritingList archive />
+  </div>
+</Layout>

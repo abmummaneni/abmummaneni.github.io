@@ -1,0 +1,33 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import "katex/dist/katex.min.css";
+import Subscribe from "../../components/Subscribe.astro";
+import Layout from "../../layouts/Layout.astro";
+import { publishedPosts, dateFormat } from "../../lib/content";
+
+export async function getStaticPaths() {
+  return (await publishedPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+interface Props {
+  post: CollectionEntry<"posts">;
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date } = post.data;
+---
+
+<Layout title={title} description={description}>
+  <article class="post">
+    <header class="opening">
+      <time datetime={date.toISOString()}>{dateFormat.format(date)}</time>
+      <h1>{title}</h1>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <footer class="post-links">
+      <a href="/writing/">← All writing</a>
+      <Subscribe />
+    </footer>
+  </article>
+</Layout>

@@ -1,0 +1,6 @@
+.astro/
+dist/
+preview/
+package-lock.json
+src/content/
+public/

@@ -1,0 +1,26 @@
+---
+import { dateFormat, publishedPosts, recentLimit, postUrl } from "../lib/content";
+
+interface Props {
+  archive?: boolean;
+}
+const { archive = false } = Astro.props;
+const posts = await publishedPosts();
+const visible = archive ? posts : posts.slice(0, recentLimit);
+---
+
+{visible.length === 0 && <p>No published writing yet.</p>}
+<ul class="writing-list">
+  {visible.map(({ id, data }) => (
+    <li>
+      <a href={postUrl(id)}>{data.title}</a>
+      <time datetime={data.date.toISOString()}>{dateFormat.format(data.date)}</time>
+      {archive && <p>{data.description}</p>}
+    </li>
+  ))}
+</ul>
+{!archive && posts.length > recentLimit && (
+  <a class="see-all" href="/writing/">
+    All writing →
+  </a>
+)}
