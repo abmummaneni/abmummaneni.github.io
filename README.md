@@ -1,6 +1,6 @@
 
 
-[abmummaneni.github.io](https://abmummaneni.github.io/) is a my personal website. It's a static Astro site with Markdown content, KaTeX maths and interactive MDX figures.
+[abmummaneni.github.io](https://abmummaneni.github.io/) is my personal website. It's a static Astro site with Markdown content, KaTeX maths and interactive MDX figures.
 
 ## Local development
 
