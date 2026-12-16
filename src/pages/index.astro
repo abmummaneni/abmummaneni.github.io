@@ -29,29 +29,34 @@ const projects = await Promise.all(
           <span class="last">{lastName.slice(1)}</span>
         </h1>
         <div class="location">
-          {location} <span>·</span> {affiliation}
+          <span>
+            <Icon name="bi:geo-alt" aria-hidden="true" />
+            {location}
+          </span>
+          <span>
+            <Icon name="bi:bank" aria-hidden="true" />
+            {affiliation}
+          </span>
+        </div>
+        <div class="social-links">
+          {profiles.map(({ name, href, icon }) => (
+            <a href={href} aria-label={`${firstName} on ${name}`} title={name}>
+              <Icon name={icon} size={18} aria-hidden="true" />
+            </a>
+          ))}
         </div>
       </div>
       <div class="bio">
         <Bio />
-        <div class="contact">
-          <div class="social-links">
-            {profiles.map(({ name, href, icon }) => (
-              <a href={href} aria-label={`${firstName} on ${name}`} title={name}>
-                <Icon name={icon} size={18} aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-          <p class="email-line">
-            <span class="email-label">
-              <a href={`mailto:${emailAddress}`} aria-label={`Email ${firstName}`} title="Email">
-                <Icon name="bi:envelope" size={18} aria-hidden="true" />
-              </a>
-              :
-            </span>
-            <span class="email">{email}</span>
-          </p>
-        </div>
+        <p class="email-line">
+          <span class="email-label">
+            <a href={`mailto:${emailAddress}`} aria-label={`Email ${firstName}`} title="Email">
+              <Icon name="bi:envelope" size={18} aria-hidden="true" />
+            </a>
+            :
+          </span>
+          <span class="email">{email}</span>
+        </p>
       </div>
     </div>
 

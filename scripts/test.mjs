@@ -14,6 +14,9 @@ test("All routes have metadata, singular headings and local destinations", () =>
   for (const path of readdirSync("dist", { recursive: true }).filter((p) => p.endsWith(".html"))) {
     const doc = page(path);
     assert(doc.title);
+    const brand = doc.querySelector("header.top .brand");
+    assert.equal(brand.href, "/");
+    assert(brand.querySelector(".role").textContent.trim());
     assert(doc.querySelector("meta[name=description]").content);
     assert.equal(doc.querySelectorAll("h1").length, 1);
     assert.equal(doc.querySelectorAll("main").length, 1);
@@ -40,16 +43,22 @@ test("Published pages have canonical URLs and the 404 is excluded from indexing"
 
 test("Homepage links and assets", () => {
   assert.equal(home.querySelector("h1").textContent.trim(), home.title);
-  const contact = home.querySelector(".bio .contact");
-  const row = contact.querySelector(".social-links");
+  const identity = home.querySelector(".identity");
+  const info = identity.querySelector(".location");
+  assert.deepEqual(
+    [...info.querySelectorAll("svg")].map((icon) => icon.getAttribute("data-icon")),
+    ["bi:geo-alt", "bi:bank"],
+  );
+  const row = identity.querySelector(".social-links");
+  assert.equal(info.nextElementSibling, row);
   const links = [...row.querySelectorAll("a")];
   assert.deepEqual(
     links.map((a) => new URL(a.href).hostname.replace(/^www\./, "")),
     ["x.com", "github.com", "linkedin.com"],
   );
   assert.equal(links[1].href, home.querySelector('nav > a[href^="https://github.com/"]').href);
-  const line = row.nextElementSibling;
-  assert(line.matches("p.email-line"));
+  const line = home.querySelector(".bio p.email-line");
+  assert(line);
   const envelope = line.querySelector('.email-label a[href^="mailto:"]');
   assert(envelope);
   for (const link of [...links, envelope]) {

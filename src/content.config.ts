@@ -11,6 +11,7 @@ const profile = defineCollection({
     firstName: text,
     lastName: text,
     location: text,
+    role: text,
     affiliation: text,
     xProfile: z.url({ protocol: /^https$/, hostname: /^x\.com$/ }),
     linkedin: z.url({ protocol: /^https$/, hostname: /^(www\.)?linkedin\.com$/ }),

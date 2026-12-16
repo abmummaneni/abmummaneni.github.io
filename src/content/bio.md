@@ -2,7 +2,8 @@
 firstName: Abhi
 lastName: Mummaneni
 location: London, UK
-affiliation: Math PhD at UCL + LSGNT
+role: PhD student
+affiliation: UCL + LSGNT
 xProfile: https://x.com/abhimummaneni
 linkedin: https://www.linkedin.com/in/abhi-mummaneni/
 email: "abhinav [dot] mummaneni [dot] 24 [at] ucl [dot] ac [dot] uk"

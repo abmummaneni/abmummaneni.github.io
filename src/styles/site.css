@@ -105,6 +105,9 @@ nav a:hover,
   align-items: center;
   padding: clamp(2.5rem, 3.8vw, 3.2rem) 0;
 }
+.identity {
+  text-align: center;
+}
 .intro h1 {
   font: 750 min(4.08vw, 3.37rem)/1.15 var(--mono);
   white-space: nowrap;
@@ -114,17 +117,54 @@ nav a:hover,
 .first {
   color: var(--accent);
 }
-.last {
+.last,
+.role {
   color: #848b95;
   font-weight: 400;
 }
+.location,
+.social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .location {
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 14px;
   color: #5b696e;
   font: 400 clamp(0.8125rem, 1.2vw, 1rem)/1.5 var(--mono);
-  margin-top: 0.6rem;
+  letter-spacing: -0.018em;
 }
 .location span {
-  padding: 0 0.25em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.location svg {
+  width: 1.04em;
+  height: 1.04em;
+  color: #616f7e;
+}
+.social-links {
+  gap: 10px;
+  margin-top: 12px;
+  color: #121e26;
+}
+.social-links a,
+.email-label a {
+  display: grid;
+  place-items: center;
+  color: inherit;
+}
+.social-links a {
+  width: 40px;
+  height: 40px;
+}
+.social-links a:is(:hover, :focus-visible),
+.email-label a:is(:hover, :focus-visible) {
+  color: var(--accent);
 }
 .bio {
   max-width: 41.5rem;
@@ -140,40 +180,20 @@ nav a:hover,
 .bio a {
   text-decoration-color: #a2b7e5;
 }
-.contact {
-  margin-top: 0.65rem;
-}
-.social-links,
-.contact a,
-.email-label {
-  display: flex;
-  align-items: center;
-}
-.social-links {
-  gap: 0.25rem;
-  margin-left: -11px;
-}
-.contact a {
-  justify-content: center;
-  color: inherit;
-  width: 40px;
-  height: 40px;
-}
-.contact a:is(:hover, :focus-visible) {
-  color: var(--accent);
-}
 .email-label a {
   width: 26px;
   height: 1.58em;
   margin-inline: -4px;
 }
-.email-line {
+.bio .email-line {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  margin-top: 0.15rem;
+  margin-top: 1.05rem;
 }
 .email-label {
+  display: flex;
+  align-items: center;
   gap: 0.25rem;
 }
 .email {
@@ -297,10 +317,22 @@ article {
     font-size: 0.94rem;
   }
 }
+@media (min-width: 871px) and (max-width: 1000px), (max-width: 355px) {
+  .location {
+    column-gap: 14px;
+  }
+  .location span {
+    gap: 5px;
+  }
+}
 @media (max-width: 870px) {
   .intro {
     display: block;
-    padding: 2.5rem 0;
+    padding: 2.5rem 0 1.75rem;
+  }
+  .location {
+    font-size: clamp(13px, 3.65vw, 16px);
+    gap: 10px 18px;
   }
   .intro h1 {
     font-size: min(10vw, 3rem);
@@ -483,18 +515,34 @@ time {
   outline: 2px solid #2058c9;
   outline-offset: 4px;
 }
-@media (max-width: 420px) {
+@media (max-width: 495px) {
   .top {
-    gap: 0.25rem;
     flex-wrap: wrap;
+    gap: 2px;
+    padding: 14px 0 8px;
   }
-  .top a {
-    padding: 0.5rem 0;
+  .top .brand {
+    padding: 0.28rem 0;
+    font-size: 1rem;
+  }
+  .top nav {
+    width: 100%;
+  }
+  .top nav > a {
+    padding: 0.6rem 0;
+  }
+  .intro {
+    padding-top: 2rem;
   }
   .location {
-    font-size: clamp(0.69rem, 3.45vw, 0.8125rem);
+    margin-top: 11px;
   }
-  .contact {
+  .social-links {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 420px) {
+  .email-line {
     font-size: clamp(0.875rem, 4vw, 1rem);
   }
   .values {
@@ -618,6 +666,11 @@ time {
 @media (max-width: 420px) {
   .top nav {
     gap: clamp(0.56rem, 3vw, 1rem);
+  }
+}
+@media (max-width: 355px) {
+  .location {
+    column-gap: 12px;
   }
 }
 @media (max-width: 345px) {
