@@ -117,16 +117,6 @@ nav a:hover,
 .first {
   color: var(--accent);
 }
-@media (forced-colors: none) {
-  @supports (background-clip: text) {
-    .brand-name,
-    .first {
-      background-image: linear-gradient(90deg, #009ce8, #007cf0);
-      background-clip: text;
-      color: transparent;
-    }
-  }
-}
 .last,
 .role {
   color: #848b95;

@@ -45,8 +45,7 @@ const pageTitle = title ? title + " | " + name : name;
     </a>
     <header class="top">
       <a class="brand" href="/" aria-label={`${shortName} ${bio.data.role}, home`}>
-        <span class="brand-name">{shortName}</span>
-        <span class="role">{bio.data.role}</span>
+        {shortName} <span class="role">{bio.data.role}</span>
       </a>
       <nav aria-label="Main">
         <NavMenu
