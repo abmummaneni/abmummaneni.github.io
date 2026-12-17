@@ -6,4 +6,4 @@ github: https://github.com/abmummaneni/290-Final-Project
 order: 2
 ---
 
-Mathematics for Machine Learning (MATH270) final project in which we compared classical spectral methods and modern Graph Convolutional Neural Networks
+Mathematics for Machine Learning (MATH290) final project in which we compared classical spectral methods and modern Graph Convolutional Neural Networks
